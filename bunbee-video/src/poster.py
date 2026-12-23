@@ -37,7 +37,7 @@ def glyph(k):
     if k=='data':
         for x,s in((-.15,1),(.15,-1)): tb([(x,-.27*s),(x,.27*s)]); tb([(x-.12,.14*s),(x,.27*s)]); tb([(x+.12,.14*s),(x,.27*s)])
     if k=='set':
-        tb([(.20*math.cos(a),.20*math.sin(a)) for a in np.linspace(.2,.2+2*math.pi,49)],.066,True)
+        v,f=revolve([(.20+.066*math.cos(a),.066*math.sin(a)) for a in np.linspace(0,-2*math.pi,25)],72); P.append((v+[0,0,Z],f))
         for i in range(8): a=i*math.pi/4+.2; tb([(.24*math.cos(a),.24*math.sin(a)),(.325*math.cos(a),.325*math.sin(a))],.058)
     if k=='video':
         t=[(-.13,.21),(.23,0),(-.13,-.21)]
@@ -54,4 +54,6 @@ for n,(col,p,r) in IC.items():
     q=w2c(sc,co,M.translation) if 0 else None; pos[n]=M.translation.copy()
 aim(co,(0,-14,.98),(0,0,.98),60); bpy.context.view_layer.update()
 json.dump({n:[1080*(q:=w2c(sc,co,p))[0],1920*(1-q[1])] for n,p in pos.items()},open(out[:-4]+'.json','w'))
+if len(sys.argv)>5: # optional patch region in 1080x1920 px: x0,y0,x1,y1
+    x0,y0,x1,y1=map(float,sys.argv[5].split(',')); r=sc.render; r.use_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=x0/1080,x1/1080,1-y1/1920,1-y0/1920
 sc.render.filepath=out; bpy.ops.render.render(write_still=True)
