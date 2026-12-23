@@ -399,6 +399,7 @@ class Bee:
         # hands
         hs=g('hs',1.18)
         for sx,n,left in((-1,'R',False),(1,'L',True)):
+            hs=g('hsL',g('hs',1.18)) if left else g('hs',1.18)
             h=g('hand'+n); s.show(['hand'+n,'arm'+n],h is not None)
             if h is None: continue
             pose,M=h
