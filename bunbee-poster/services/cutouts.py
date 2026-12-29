@@ -20,4 +20,4 @@ def norm(src,box,out,feather=14,flat=False,wipe=()):
 C='0f5e4971-image.jpg'
 norm('24b4d787-image.jpg',(240,1025,900,2000),'runner.png',70,flat=True)
 norm(C,(655,655,1125,1150),'strap.png',8,wipe=[(0,272,328,495)])
-norm(C,(922,1172,1175,1402),'battery.png',22,wipe=[(0,204,150,230)])
+norm(C,(922,1172,1175,1402),'battery.png',22,wipe=[(0,204,112,230)])
