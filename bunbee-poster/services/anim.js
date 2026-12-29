@@ -1,0 +1,3 @@
+// node anim.js PAGE.html OUTDIR part n frames | node anim.js PAGE.html still OUT.png time
+const {chromium}=require('playwright');const [,,pg,a,b,c,n]=process.argv;(async()=>{const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/'+pg);await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});
+if(a=='still'){await p.evaluate(t=>draw(t),+c);await p.screenshot({path:b})}else for(let i=+b;i<+n;i+=+c){await p.evaluate(t=>draw(t),i/30);await p.screenshot({path:`${a}/f${String(i).padStart(3,'0')}.jpg`,type:'jpeg',quality:95})}await br.close()})()
