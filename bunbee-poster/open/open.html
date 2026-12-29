@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Dg;src:url(assets/dela-gothic-one-latin-400-normal.woff2)}
+@font-face{font-family:Js;src:url(assets/josefin-slab-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#111;color:#fff}
+#bg,#bg img,#sh{position:absolute;inset:0;width:1080px;height:1920px}#bg{transform-origin:55% 52%}
+#sh{background:radial-gradient(640px 440px at 480px 900px,#2a141699,#2a141655 55%,#2a141600),linear-gradient(#2a141622,#2a141600 25% 70%,#2a141688)}
+.x{position:absolute;white-space:nowrap;line-height:1}
+.d{font-family:Dg}.s{font-family:Js}
+#cv{position:absolute;inset:0}
+</style>
+<div id=bg><img src=assets/shop-dark.jpg><img id=lit src=assets/shop-lit.jpg></div><div id=sh></div>
+<img id=logo src=assets/logo.png style="position:absolute;left:410px;top:150px;width:260px">
+<div id=g style="position:absolute;inset:0;transform:translateX(8px) scale(1.14);transform-origin:480px 900px"><div class="x s" id=yes style="left:236px;top:636px;font-size:84px">yes!</div>
+<div style="position:absolute;left:0;top:734px;width:1080px;height:146px;overflow:hidden"><div class="x d" id=we style="left:150px;top:-6px;font-size:136px;letter-spacing:-2px">WE ARE</div></div>
+<div class="x d" id=op style="left:143px;top:866px;font-size:176px;letter-spacing:-6px;color:#ffd21f;transform-origin:50% 60%">OPEN!</div>
+<div class="x s" id=cp style="left:0;width:960px;text-align:center;top:1074px;font-size:92px;-webkit-text-stroke:1.2px #fff"></div>
+<canvas id=cv width=1080 height=1920></canvas></div>
+<div class="x s" id=bt style="left:0;width:1080px;text-align:center;top:1500px;font-size:58px;-webkit-text-stroke:.8px #fff">bills &amp; topup</div>
+<script>
+const X=cv.getContext('2d'),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),k=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,
+back=x=>1+2.9*(x-1)**3+1.9*(x-1)**2,H=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5;return s-Math.floor(s)-.5};
+// hand-drawn stroke with a boil that redraws 6 times a second
+function pen(fn,p,w,seed){if(p<=0)return;const n=90,m=Math.ceil(n*p);X.lineCap=X.lineJoin='round';X.strokeStyle='#fff';
+ for(let i=0;i<m;i++){const a=fn(i/n),b=fn((i+1)/n),q=j=>1.6*H(j>>3,seed);X.lineWidth=w*(.72+.45*Math.abs(Math.sin(i/n*5+seed)));X.beginPath();X.moveTo(a[0]+q(i),a[1]+q(i+3));X.lineTo(b[0]+q(i+1),b[1]+q(i+4));X.stroke()}}
+const T='Click & Pay';
+function draw(t){
+ const z=1+.075*eo(cl(t/10));bg.style.transform=`scale(${z})`;
+ const L=t<2.7?0:t<2.78?.75:t<2.88?.12:t<2.96?.85:t<3.02?.4:1;lit.style.opacity=L;
+ const a=eo(k(t,.25,.6));logo.style.opacity=a;logo.style.transform=`translateY(${(1-a)*-26}px)`;
+ const y=k(t,1,.3);yes.style.opacity=y;yes.style.transform=`rotate(-3deg) scale(${.7+.3*back(y)})`;
+ we.style.transform=`translateY(${(1-eo(k(t,1.95,.45)))*150}px)`;
+ const o=k(t,2.7,.42);op.style.opacity=o>0?1:0;op.style.transform=`scale(${o>0?.55+.45*back(o)+(t>3.2?.012*Math.sin((t-3.2)*2.6):0):1})`;
+ cp.innerHTML=[...T].map((c,i)=>`<span style="opacity:${t>=3.35+i*.055?1:0}">${c=='&'?'&amp;':c}</span>`).join('');
+ const b=eo(k(t,4.7,.6));bt.style.opacity=b;bt.style.transform=`translateY(${(1-b)*24}px)`;
+ X.clearRect(0,0,1080,1920);const s=Math.floor(t*6)%4;
+ pen(u=>{const g=-2.4+u*6.9;return[314+(158+u*8)*Math.cos(g),676+(62+u*7)*Math.sin(g)-14*Math.cos(g)]},eo(k(t,1.3,.5)),5.5,s);
+ pen(u=>[236+u*480,1186-14*Math.sin(u*3.1)+4*Math.sin(u*17)],eo(k(t,4.05,.3)),7,s+5);
+ pen(u=>[470+Math.abs(((u*2+1)%2)-1)*-0+ (u<.5?u*2*200:200-(u-.5)*2*160),1196+u*22+3*Math.sin(u*20)],eo(k(t,4.3,.28)),6.5,s+9);
+}
+draw(9);
+</script>
