@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Fr;src:url(assets/fredoka-latin-wght-normal.woff2);font-weight:300 700}@font-face{font-family:Dm;src:url(assets/dm-serif-display-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:linear-gradient(#fff8f2,#ffeef0);font:600 41px/1 Fr;color:#5a3021}
+body>*,.k>*,.e>*,.pp>*{position:absolute}.h{font:600 54px/1 Fr;white-space:nowrap;text-align:center}
+.b{left:64px;height:104px;border-radius:52px;background:#5a3021;color:#fff6ee;line-height:102px;padding:0 40px;white-space:nowrap;transform-origin:0 100%}.b svg{position:absolute;left:-14px;bottom:0}.b u{position:absolute;top:44px;width:16px;height:16px;border-radius:50%;background:#ffd9c4}
+.k{left:556px;width:384px;height:384px;border-radius:34px;overflow:hidden;box-shadow:0 16px 36px #a0385530}
+.pp{left:88px;top:46px;width:214px;height:300px;background:#fff;border-radius:16px;box-shadow:0 14px 26px #9a4a2a40}.pp i{height:12px;border-radius:6px;background:#ecd9d2}
+#st{left:-22px;top:150px;width:258px;height:88px;border:9px solid #e8345f;border-radius:18px;color:#e8345f;font:700 66px/72px Fr;text-align:center;letter-spacing:5px;background:#fffffff0}
+.e{inset:0}.e>*{left:0;width:1080px;text-align:center}
+</style>
+<div class=h id=h1 style="left:64px;width:440px;top:232px">Your problem</div><div class=h id=h2 style="left:530px;width:436px;top:232px;color:#e0386a">Our solution</div>
+<div class=b style="top:340px">My bill is due today</div><div class=b style="top:772px">I ran out of credit</div><div class=b style="top:1204px">No time to queue</div>
+<div class=k style="top:360px;background:linear-gradient(#ffd3b0,#ffb78f)"><div class=pp><b style="left:24px;top:26px;font:700 50px/1 Fr">BILL</b><i style="left:24px;top:92px;width:166px"></i><i style="left:24px;top:118px;width:120px"></i><i style="left:24px;top:252px;width:90px"></i><i style="left:140px;top:252px;width:50px;background:#ffb3c6"></i><div id=st>PAID</div></div><img src=assets/cp/coin0.webp style="left:268px;top:268px;width:104px"><img src=assets/cp/coin3.webp style="left:22px;top:28px;width:66px"><img src=assets/cp/coin8.webp style="left:306px;top:52px;width:58px"></div>
+<div class=k style="top:792px;background:linear-gradient(#ffc6d6,#ff9dba)"><img id=ph src=assets/cp/phone.webp style="left:106px;top:20px;width:172px"><img src=assets/cp/heart.webp style="left:22px;top:60px;width:70px"><img src=assets/cp/heart.webp style="left:300px;top:236px;width:62px"></div>
+<div class=k style="top:1224px;background:linear-gradient(#a9d8ff,#ffdcea)"><img src=assets/cp/cloud4.webp style="left:-90px;top:70px;width:230px;opacity:.9"><img src=assets/cp/cloud1.webp style="left:236px;top:40px;width:210px;opacity:.9"><canvas id=c1 width=620 height=620 style="left:32px;top:4px;width:320px"></canvas><img src=assets/cp/cloud1.webp style="left:-40px;top:240px;width:470px"><div style="left:42px;width:300px;top:300px;height:62px;border-radius:31px;background:#fff;color:#d42f61;font:700 31px/60px Fr;text-align:center;box-shadow:0 8px 18px #a0385540">Just WhatsApp us!</div></div>
+<div class=e id=en><img src=assets/logo.png style="left:300px;top:200px;width:480px"><div style="top:540px;font:400 134px/1 Dm;color:#e0386a">Click &amp; Pay</div><div style="top:696px;font:600 52px/1 Fr">Bills &amp; topup, settled.</div><canvas id=c2 width=620 height=620 style="left:262px;top:790px;width:556px"></canvas><div style="left:150px;width:780px;top:1376px;height:124px;border-radius:62px;background:#e8446d;color:#fff;font:700 56px/120px Fr;box-shadow:0 14px 30px #a0385544">WhatsApp 019-402 5715</div><div style="top:1536px;font:700 48px/1 Fr">@bunbee.co</div></div>
+<script>
+const $=q=>[...document.querySelectorAll(q)],B=$('.b'),K=$('.k'),E=[...en.children],cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-(1-cl(x))**3,back=x=>{x=cl(x);return 1+2.4*(x-1)**3+1.4*(x-1)**2},bee=[];
+const TB=[.45,3.15,5.85],TK=[1.65,4.35,7.05],TE=9.6,TX=B.map(b=>b.textContent),WD=[];
+const ready=Promise.all([document.fonts.load('600 41px Fr'),document.fonts.load('100px Dm'),...Array.from({length:60},(_,i)=>{const m=new Image;m.src=`assets/cp/bee${String(i).padStart(2,'0')}.webp`;bee.push(m);return m.decode()})]).then(()=>B.forEach(b=>WD.push(b.offsetWidth)));
+const TAIL='<svg width=50 height=34 viewBox="0 0 50 34"><path d="M16 0Q18 24 0 31Q26 37 48 22Z" fill=#5a3021 /></svg>';
+function draw(t){const o=eo((t-TE+.35)/.35);
+ h1.style.opacity=1-o;h2.style.opacity=(.18+.82*cl((t-1.5)/.3))*(1-o);
+ B.forEach((b,i)=>{const u=(t-TB[i])/.4,v=t-TB[i]-.6,dots=v<0;b.style.opacity=cl(u*3)*(1-o);b.innerHTML=(dots?[0,1,2].map(j=>`<u style="left:${44+j*28}px;transform:translateY(${-9*Math.max(0,Math.sin(t*9-j*.9))}px)"></u>`).join(''):`<span style="opacity:${cl(v/.15)}">${TX[i]}</span>`)+TAIL;b.style.width=(dots?148:148+(WD[i]-148)*back(v/.35))+'px';b.style.padding=dots?0:'0 40px';b.style.transform=`translate(${-60*o}px) scale(${.4+.6*back(u)})`});
+ K.forEach((k,i)=>{const u=(t-TK[i])/.5;k.style.opacity=cl(u*3)*(1-o);k.style.transform=`translate(${60*o}px,${(1-eo(u))*60}px) rotate(${(1-back(u))*6}deg) scale(${.7+.3*back(u)})`;[...k.querySelectorAll('img')].forEach((m,j)=>{if(i<2)m.style.transform=`translateY(${7*Math.sin(t*2.2+j*2+i)}px) rotate(${4*Math.sin(t*1.7+j)}deg)`;else m.style.transform=`translateX(${8*Math.sin(t*.9+j*2)}px)`})});
+ const s=(t-2.35)/.22;st.style.opacity=cl(s*4);st.style.transform=`rotate(-13deg) scale(${1+1.3*(1-eo(s))})`;
+ const f=bee[Math.floor(t*30+1e-6)%60];for(const c of[c1,c2]){const x=c.getContext('2d');x.clearRect(0,0,620,620);x.drawImage(f,0,0)}
+ E.forEach((e,i)=>{const u=(t-TE-i*.16)/.5;e.style.opacity=cl(u*3);let k=.75+.25*back(u);if(i==4&&t>11.2)k*=1+.025*Math.sin((t-11.2)*5);e.style.transform=`translateY(${(1-eo(u))*50}px) scale(${k})`})}
+</script>
