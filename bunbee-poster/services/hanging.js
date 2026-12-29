@@ -1,0 +1,3 @@
+// node hanging.js OUTDIR part n   (270 frames, 30 fps)  |  node hanging.js still OUT.png scale
+const {chromium}=require('playwright'),fs=require('fs');const [,,a,b,c]=process.argv;(async()=>{const br=await chromium.launch(),still=a=='still',p=await br.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:still?+c:1});await p.goto('file://'+__dirname+'/hanging.html');await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});
+if(still){await p.evaluate(()=>draw(8.2));await p.screenshot({path:b})}else for(let i=+b;i<270;i+=+c){await p.evaluate(t=>draw(t),i/30);await p.screenshot({path:`${a}/f${String(i).padStart(3,'0')}.jpg`,type:'jpeg',quality:95})}await br.close()})()

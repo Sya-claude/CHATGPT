@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Fr;src:url(assets/fredoka-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:Se;src:url(assets/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:Sc;src:url(assets/yellowtail-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(900px 1100px at 52% 36%,#7a2740,#521a31 55%,#34101f);color:#f8e3bd}
+canvas,.o,.tx{position:absolute}.o{top:0;transform-origin:0 -60px;will-change:transform}.o>*{position:absolute}
+.st{top:-900px;width:14px;left:-7px;background:linear-gradient(90deg,#8d6414,#ffe58f 22%,#a97a1b 38%,transparent 38%,transparent 62%,#8d6414 62%,#ffe58f 82%,#a97a1b)}
+.o img{filter:drop-shadow(0 18px 20px #1a060fa0)}
+.l{text-align:center;font:600 31px/1.15 Fr;white-space:nowrap;transform:translateX(-50%);left:0;color:#ffe3a6;text-shadow:0 2px 8px #1a060f}
+.ph{width:216px;height:356px;left:-108px;border-radius:36px;background:#f49ab4;box-shadow:0 18px 26px #1a060fa0,inset 0 0 0 3px #ffd0dc}
+.sc{position:absolute;inset:11px;border-radius:26px;background:#fff6ee;overflow:hidden;text-align:center;color:#5a3021;font-family:Fr}
+.sc img{position:absolute;left:17px;top:38px;width:160px;filter:none}.sc p{position:absolute;left:0;width:100%;top:150px;font:700 31px/1 Fr;color:#e8446d}
+.sc div{position:absolute;left:16px;width:162px;height:54px;border-radius:16px;font:600 25px/54px Fr}.nt{position:absolute;left:67px;top:9px;width:60px;height:15px;border-radius:9px;background:#5a3021}
+</style><canvas id=c width=1080 height=1920></canvas>
+<svg width=0 height=0 style="position:absolute"><defs><linearGradient id=g><stop offset=0 stop-color=#8d6414 /><stop offset=.3 stop-color=#ffe99a /><stop offset=.6 stop-color=#c8952b /><stop offset=1 stop-color=#7c560f /></linearGradient></defs><symbol id=cap viewBox="0 0 76 62"><circle cx=38 cy=18 r=14 fill=none stroke=url(#g) stroke-width=7 /><rect x=4 y=34 width=68 height=26 rx=6 fill=url(#g) /></symbol></svg>
+<div id=os></div>
+<div class=tx id=t1 style="left:92px;top:1290px;font:400 128px/1 Sc">Happy</div>
+<div class=tx id=t2 style="left:84px;top:1428px;font:400 112px/1 Se;white-space:nowrap">New Year 2027</div>
+<div class=tx id=t3 style="left:92px;top:1556px;font:500 34px/1.35 Fr;color:#fbe9d3">Thank you for supporting us.<br><b style="color:#ff9db5;font-weight:600">IG &amp; TikTok: @bunbee.co</b></div>
+<script>
+// x, cap y, label y (below cap), html
+const O=[[206,352,284,'Camera Rental','<img src=assets/camera.png style="left:-157px;top:30px;width:300px">'],
+[884,318,350,'Popia Carbonara<br>Cheese','<img src=assets/pan.png style="left:-158px;top:40px;width:316px">'],
+[398,730,424,'Click &amp; Pay','<div class=ph style="top:52px"><div class=sc><span class=nt></span><img src=assets/logo.png><div style="top:166px;background:#ffc6d4">Bills</div><div style="top:234px;background:#ffd23f">Topup</div></div></div>'],
+[690,820,476,'Runner','<img src=assets/bee.png style="left:-150px;top:10px;width:342px;z-index:2;transform:scaleX(-1)">']];
+os.innerHTML=O.map(([x,y,l,n,h])=>`<div class=o style="left:${x}px"><div class=st style="height:${y+900}px"></div><div style="top:${y}px;left:0">${h.replace(/style="left/g,'style="position:absolute;left').replace('class=ph style="','class=ph style="position:absolute;')}<svg style="z-index:1;position:absolute;left:-38px;top:-10px" width=76 height=62><use href=#cap /></svg><div class=l style="position:absolute;top:${l+22}px">${n}</div></div></div>`).join('');
+const X=c.getContext('2d'),cl=x=>Math.max(0,Math.min(1,x)),R=(i,k)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5;return s-Math.floor(s)};
+const D=9,W=2*Math.PI/D;
+function draw(t){[...os.children].forEach((e,i)=>{const u=t-.25-i*.45,y=u<0?-1500:-1500*Math.exp(-5.2*u)*Math.cos(6.2*u),a=.9*Math.sin(t*1.5+i*1.7)+(u>0?2.6*Math.exp(-1.5*u)*Math.sin(5*u):0);e.style.transform=`translateY(${y}px) rotate(${a}deg)`});
+[[t1,2.5],[t2,2.9],[t3,3.5]].forEach(([e,s])=>{const k=cl((t-s)/.7),q=1-(1-k)**3;e.style.opacity=k;e.style.transform=`translateY(${(1-q)*40}px)`});
+X.clearRect(0,0,1080,1920);for(let i=0;i<95;i++){const big=i%9==0,x=R(i,1)*1080+14*Math.sin(t*.5+i),y=(R(i,2)*1960+t*(12+20*R(i,3)))%1960-20,r=(big?22:9)*(.6+.6*R(i,4)),al=.25+.6*(.5+.5*Math.sin(t*(1.2+R(i,5)*2)+i));const g=X.createRadialGradient(x,y,0,x,y,r),co=['255,240,200','255,205,110','255,175,195'][i%3];g.addColorStop(0,`rgba(${co},${al})`);g.addColorStop(.25,`rgba(${co},${al*.45})`);g.addColorStop(1,`rgba(${co},0)`);X.fillStyle=g;X.fillRect(x-r,y-r,2*r,2*r);if(big){X.strokeStyle=`rgba(${co},${al*.8})`;X.lineWidth=2;X.beginPath();X.moveTo(x-r,y);X.lineTo(x+r,y);X.moveTo(x,y-r);X.lineTo(x,y+r);X.stroke()}}}
+draw(9);
+</script>
