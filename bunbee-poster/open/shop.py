@@ -1,7 +1,7 @@
-"""python shop.py OUTDIR WIDTH SAMPLES [lit|dark ...]  -- needs the bpy wheel"""
-import bpy, math, random, sys
+"""python shop.py OUTDIR WIDTH SAMPLES [four] [lit|dark ...]  -- needs the bpy wheel"""
+import bpy, math, os, random, sys
 from mathutils import Vector
-OUT, WID, SPP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); MODES = sys.argv[4:] or ['lit', 'dark']
+OUT, WID, SPP = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); FOUR = 'four' in sys.argv; MODES = [m for m in sys.argv[4:] if m != 'four'] or ['lit', 'dark']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; rnd = random.Random(4)
 def lin(h): return tuple(((int(h[i:i+2], 16)/255+.055)/1.055)**2.4 if int(h[i:i+2], 16) > 10 else 0 for i in (1, 3, 5))+(1,)
@@ -32,7 +32,6 @@ yellow = mat('yellow', '#ffcf3a', .4); green = mat('btn', '#7ac96a', .4); red = 
 stem = mat('stem', '#7f9a4c', .5, noise=.3, scale=10)
 leaf = mat('leaf', '#4f8a35', .38, noise=.35, scale=7); leaf.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value = .15
 led = mat('led', '#ffd6a6', emit=1); bulb = mat('bulb', '#ffe0b4', emit=1); phonescr = mat('phonescr', '#ffd9e2', .2, emit=.6)
-import os
 _t = phonescr.node_tree; _i = _t.nodes.new('ShaderNodeTexImage'); _i.image = bpy.data.images.load(os.path.abspath(os.path.join(os.path.dirname(__file__), 'assets/phone.png')))
 for k in ('Base Color', 'Emission Color'): _t.links.new(_i.outputs[0], _t.nodes['Principled BSDF'].inputs[k])
 def add(o, m, smooth=False, bevel=0):
@@ -77,7 +76,7 @@ for i in range(16):
     a = i*2.4; r = .05+.05*rnd.random(); tube([(.78, 1.02, 2.33), (.78+r*.6*math.cos(a), 1.02+r*.6*math.sin(a), 2.42), (.78+r*1.5*math.cos(a), 1.02+r*1.5*math.sin(a), 2.42+.07*rnd.random())], [.004, .009, .002], leaf)
 for i, m in enumerate((pink, cream, lpink)): box(.93, 1.15-.02*i, .96, 1.1, 2.255+i*.035, 2.288+i*.035, m, .004)
 # --- payment terminal on the counter
-def terminal(x, y, z, s, yaw):
+def terminal(x, y, z, s, yaw, tilt=38, slip=None, lcd=None):
     e = bpy.data.objects.new('t', None); sc.collection.objects.link(e); n0 = set(sc.objects)
     box(-.5, .5, -.95, .95, 0, .32, pink, .12); box(-.4, .4, .2, .72, .3, .335, dark, .03); box(-.36, .36, .24, .68, .32, .345, screen, .02)
     for r in range(4):
@@ -86,28 +85,53 @@ def terminal(x, y, z, s, yaw):
     # receipt curling out of the top
     v = []; N = 14
     for i in range(N+1):
-        u = i/N; v += [(-.33, .82+.28*math.sin(u*1.5)-.02, .25+.95*u), (.33, .82+.28*math.sin(u*1.5)-.02, .25+.95*u)]
-    me = bpy.data.meshes.new('p'); me.from_pydata(v, [], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(N)]); o = bpy.data.objects.new('p', me); sc.collection.objects.link(o); add(o, white, True)
+        u = i/N
+        if slip: v += [(sx, .78+.93*u, .2+.05*u-.22*u**3) for sx in (-.33, .33)]; continue
+        v += [(-.33, .82+.28*math.sin(u*1.5)-.02, .25+.95*u), (.33, .82+.28*math.sin(u*1.5)-.02, .25+.95*u)]
+    me = bpy.data.meshes.new('p'); me.from_pydata(v, [], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(N)]); o = bpy.data.objects.new('p', me); sc.collection.objects.link(o); add(o, slip or white, True)
+    if lcd: bpy.ops.mesh.primitive_plane_add(size=1, location=(0, .46, .348)); bpy.context.object.scale = (.7, .42, 1); add(bpy.context.object, lcd)
+    uv = me.uv_layers.new()
+    for l in me.loops: k = l.vertex_index; uv.data[l.index].uv = (k % 2, k//2/N)
     for o in set(sc.objects)-n0: o.parent = e
-    e.location = (x, y, z); e.scale = (s,)*3; e.rotation_euler = (math.radians(38), 0, yaw)
-terminal(.86, .2, 1.155, .165, math.radians(-14))
-box(.72, 1.0, .14, .36, 1.055, 1.075, cream, .006)
+    e.location = (x, y, z); e.scale = (s,)*3; e.rotation_euler = (math.radians(tilt), 0, yaw)
+if not FOUR: terminal(.86, .2, 1.155, .165, math.radians(-14))
+if not FOUR: box(.72, 1.0, .14, .36, 1.055, 1.075, cream, .006)
 # --- table, phone on a stand, boba
-TX, TY = -.5, -.95
-lathe(TX, TY, [(0, .715), (.33, .715), (.345, .725), (.345, .738), (.33, .75), (0, .75)], cream, 96)
-for a in (.6, 2.17, 3.74, 5.31): tube([(TX+.12*math.cos(a), TY+.12*math.sin(a), .72), (TX+.27*math.cos(a), TY+.27*math.sin(a), 0)], .016, wood)
-box(TX-.17, TX-.03, TY-.03, TY-.018, .77, 1.03, dark, .005, (math.radians(-12), 0, math.radians(12)))
-bpy.ops.mesh.primitive_plane_add(size=1, location=(TX-.1+.0019, TY-.024-.0095, .902)); o = bpy.context.object; o.scale = (.126, .244, 1); o.rotation_euler = (math.radians(78), 0, math.radians(12)); add(o, phonescr)
-box(TX-.15, TX-.05, TY-.06, TY+.05, .75, .775, lpink, .006, (0, 0, math.radians(12)))
-bx, by = TX+.13, TY-.07
-lathe(bx, by, [(0, .755), (.034, .755), (.046, .885), (0, .885)], tea); lathe(bx, by, [(.0465, .885), (.049, .9), (.05, .905), (.04, .912), (0, .912)], white)
-for i in range(26):
-    a = rnd.random()*6.28; bpy.ops.mesh.primitive_uv_sphere_add(radius=.0075, location=(bx+.0345*math.cos(a), by+.0345*math.sin(a), .764+rnd.random()*.028), segments=12, ring_count=8); add(bpy.context.object, pearl, True)
-tube([(bx, by, .8), (bx+.012, by, 1.0)], .006, pink)
-# stools with pink cushions
-for x, y in ((-1.0, -.42), (-.12, -1.42)):
-    lathe(x, y, [(0, .4), (.18, .4), (.2, .415), (.205, .445), (.19, .475), (.15, .487), (0, .49)], pink, 72); lathe(x, y, [(0, .385), (.17, .385), (.17, .4), (0, .4)], wood)
-    for a in (.5, 2.07, 3.64, 5.21): tube([(x+.11*math.cos(a), y+.11*math.sin(a), .39), (x+.2*math.cos(a), y+.2*math.sin(a), 0)], .013, wood)
+if not FOUR:
+    TX, TY = -.5, -.95
+    lathe(TX, TY, [(0, .715), (.33, .715), (.345, .725), (.345, .738), (.33, .75), (0, .75)], cream, 96)
+    for a in (.6, 2.17, 3.74, 5.31): tube([(TX+.12*math.cos(a), TY+.12*math.sin(a), .72), (TX+.27*math.cos(a), TY+.27*math.sin(a), 0)], .016, wood)
+    box(TX-.17, TX-.03, TY-.03, TY-.018, .77, 1.03, dark, .005, (math.radians(-12), 0, math.radians(12)))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(TX-.1+.0019, TY-.024-.0095, .902)); o = bpy.context.object; o.scale = (.126, .244, 1); o.rotation_euler = (math.radians(78), 0, math.radians(12)); add(o, phonescr)
+    box(TX-.15, TX-.05, TY-.06, TY+.05, .75, .775, lpink, .006, (0, 0, math.radians(12)))
+    bx, by = TX+.13, TY-.07
+    lathe(bx, by, [(0, .755), (.034, .755), (.046, .885), (0, .885)], tea); lathe(bx, by, [(.0465, .885), (.049, .9), (.05, .905), (.04, .912), (0, .912)], white)
+    for i in range(26):
+        a = rnd.random()*6.28; bpy.ops.mesh.primitive_uv_sphere_add(radius=.0075, location=(bx+.0345*math.cos(a), by+.0345*math.sin(a), .764+rnd.random()*.028), segments=12, ring_count=8); add(bpy.context.object, pearl, True)
+    tube([(bx, by, .8), (bx+.012, by, 1.0)], .006, pink)
+    # stools with pink cushions
+    for x, y in ((-1.0, -.42), (-.12, -1.42)):
+        lathe(x, y, [(0, .4), (.18, .4), (.2, .415), (.205, .445), (.19, .475), (.15, .487), (0, .49)], pink, 72); lathe(x, y, [(0, .385), (.17, .385), (.17, .4), (0, .4)], wood)
+        for a in (.5, 2.07, 3.64, 5.21): tube([(x+.11*math.cos(a), y+.11*math.sin(a), .39), (x+.2*math.cos(a), y+.2*math.sin(a), 0)], .013, wood)
+else:
+    # front counter with one product for each business
+    def pic(name, x, y, z, w, h, lean=0, yaw=0):
+        m = mat(name, '#ffffff', .45); t = m.node_tree; b = t.nodes['Principled BSDF']; i = t.nodes.new('ShaderNodeTexImage')
+        i.image = bpy.data.images.load(os.path.abspath(os.path.join(os.path.dirname(__file__), f'assets/{name}.png')))
+        t.links.new(i.outputs[0], b.inputs['Base Color']); t.links.new(i.outputs[0], b.inputs['Emission Color']); t.links.new(i.outputs[1], b.inputs['Alpha']); pics.append(m)
+        if not w: return m
+        l = math.radians(lean); bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y+h/2*math.sin(l), z+h/2*math.cos(l))); o = bpy.context.object
+        o.scale = (w, h, 1); o.rotation_euler = (math.pi/2-l, 0, yaw); add(o, m); return o
+    pics = []; FY, FZ = -2.55, .8
+    box(-1.2, 1.6, FY, FY+.62, FZ-.05, FZ, wood, .012); box(-1.2, 1.6, FY+.05, FY+.6, 0, FZ-.05, cream)
+    for i in range(48): lathe(-1.1+i*.055, FY+.05, [(.0275, 0), (.0275, FZ-.052)], cream, 24)
+    ledm.append(box(-1.2, 1.6, FY+.012, FY+.02, FZ-.062, FZ-.052, led))
+    X4 = lambda px: .17+(px-540)/810
+    pic('camera', X4(168), -2.24, FZ-.002, .315, .2606)
+    pic('pan', X4(428), -2.23, FZ+.012, .275, .27, 14); box(X4(428)-.07, X4(428)+.07, -2.27, -2.17, FZ, FZ+.022, wood, .006)
+    terminal(X4(630), -2.25, FZ+.118, .122, math.radians(-7), 74, pic('receipt', 0, 0, 0, 0, 0), pic('lcd', 0, 0, 0, 0, 0)); box(X4(630)-.07, X4(630)+.07, -2.31, -2.15, FZ, FZ+.012, lpink, .005)
+    pic('calc-full', X4(818), -2.24, FZ-.001, .225, .2612, 12)
+
 # --- banana plant
 PX, PY = -.1, -.5
 lathe(PX, PY, [(0, 0), (.17, 0), (.185, .02), (.215, .42), (.21, .435), (.195, .43), (.19, .38), (0, .38)], white, 96)
@@ -146,9 +170,10 @@ fr = [(-3, -.75, -3, 3), (.72, 3, -3, 3), (-3, 3, -3, -.95), (-3, 3, 1.05, 3), (
 for a, b, c, d in fr: box(o0.x+a, o0.x+b, o0.y, o0.y+.03, o0.z+c, o0.z+d, white).visible_camera = False
 fill = light('AREA', (-1.5, -5.5, 3), (math.radians(65), 0, math.radians(-12)), 60, '#fff1e2', size=3)
 key = light('POINT', (-.56, -.75, 2.42), (0, 0, 0), 14, '#ffe0bd', shadow_soft_size=.06); warm = light('AREA', (1.0, .7, 2.9), (0, 0, 0), 9, '#ffe0c4', size=.6)
+front = light('AREA', (.1, -3.6, 2.5), (math.radians(42), 0, 0), 0, '#fff4ea', size=1.2)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
-co.location = (.17, -5.6, 1.5); co.rotation_euler = (math.radians(90.5), 0, math.radians(0)); cam.sensor_fit = 'VERTICAL'; cam.angle_y = math.radians(39.5); cam.dof.use_dof = True; cam.dof.focus_distance = 5.0; cam.dof.aperture_fstop = 3.2
+co.location = (.17, -5.6, 1.5); co.rotation_euler = (math.radians(90.5), 0, math.radians(0)); cam.sensor_fit = 'VERTICAL'; cam.angle_y = math.radians(39.5); cam.dof.use_dof = True; cam.dof.focus_distance = 3.33 if FOUR else 5.0; cam.dof.aperture_fstop = 2 if FOUR else 3.2
 r = sc.render; r.engine = 'CYCLES'; c = sc.cycles; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = 7; c.sample_clamp_indirect = 6
 r.resolution_x = WID; r.resolution_y = WID*16//9; r.image_settings.file_format = 'PNG'; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 E = lambda m, s: setattr(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', s)
@@ -156,5 +181,6 @@ for md in MODES:
     on = md == 'lit'
     bg.inputs[0].default_value = lin('#fff3ee' if on else '#8f9bd0'); bg.inputs[1].default_value = .55 if on else .34
     sun.energy = 4.6 if on else 0; fill.energy = 95 if on else 22; fill.color = lin('#fff6f0' if on else '#8b9be0')[:3]; key.energy = 14 if on else 0; warm.energy = 14 if on else 0
+    if FOUR: front.energy = 16 if on else 1.2; [E(m, .22 if on else .02) for m in pics]
     E(led, 14 if on else 0); E(bulb, 12 if on else 0); E(screen, .5 if on else .0); E(phonescr, .7 if on else .35)
-    r.filepath = f'{OUT}/shop-{md}.png'; bpy.ops.render.render(write_still=True)
+    r.filepath = f'{OUT}/shop{"4" if FOUR else ""}-{md}.png'; bpy.ops.render.render(write_still=True)
