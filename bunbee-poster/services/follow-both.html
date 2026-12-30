@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Fr;src:url(assets/fredoka-latin-wght-normal.woff2);font-weight:300 700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:linear-gradient(#ff9fbd,#ffd0dc 50%,#ffeadd);font:600 46px/1 Fr}
+body>*,.g>*,.cd>*,.bt>*{position:absolute}.g{left:50px;width:980px;height:500px;transform:scale(.88);transform-origin:50% 0}.w{inset:0;border-radius:44px}
+.cd{overflow:hidden}.bar{left:26px;top:26px;width:928px;height:92px;border-radius:20px;overflow:hidden;color:#fff}.bar b{position:absolute;left:34px;top:0;font:700 50px/90px Fr;white-space:nowrap}
+.av{left:44px;top:168px;width:270px;height:270px;border-radius:50%}.rg{left:28px;top:152px}.n1{left:368px;top:164px;font:700 68px/1 Fr}.n2{left:370px;top:244px;font:500 42px/1 Fr}
+.bt{top:326px;height:104px;border-radius:20px;overflow:hidden}.bt span{inset:0;text-align:center;font:600 45px/102px Fr}
+</style>
+<div style="left:-60px;top:900px;width:1200px;height:1000px;background:radial-gradient(closest-side,#fffc,#fff0)"></div>
+<img class=c src=assets/cp/cloud1.webp style="left:-190px;top:120px;width:500px"><img class=c src=assets/cp/cloud4.webp style="left:770px;top:180px;width:460px"><img class=c src=assets/cp/cloud4.webp style="left:-230px;top:1330px;width:500px"><img class=c src=assets/cp/cloud1.webp style="left:820px;top:1300px;width:460px">
+<canvas id=c1 width=620 height=620 style="left:262px;top:1290px;width:556px"></canvas>
+<img class=c src=assets/cp/cloud1.webp style="left:-120px;top:1690px;width:740px"><img class=c src=assets/cp/cloud4.webp style="left:480px;top:1680px;width:740px">
+<img id=lg src=assets/logo.png style="left:365px;top:130px;width:350px">
+<script>
+const TH=[{top:390,w:['#25f4ee','#fe2c55','#121212'],bar:'#fe2c55',tt:'Follow us on TikTok',ring:'#25f4ee',c:'#fff',s:'#b9b9b9',f:[254,44,85],o:[52,52,52],oc:'#fff'},{top:856,w:['#feda75','#d62976','#ffffff'],bar:'linear-gradient(90deg,#f58529,#dd2a7b 45%,#8134af)',tt:'Follow us on Instagram',ring:'url(#ig)',c:'#1c1c1c',s:'#767676',f:[0,149,246],o:[233,233,236],oc:'#1c1c1c'}];
+const OP=[.1,.55],TC=[3.3,4.8];
+const G=TH.map((h,i)=>{const g=document.createElement('div');g.className='g';g.style.top=h.top+'px';g.innerHTML=`<div class=w style="background:${h.w[0]}"></div><div class=w style="background:${h.w[1]}"></div><div class="w cd" style="background:${h.w[2]};color:${h.c}"><div class=bar style="background:${h.bar}"><b>${h.tt}</b></div><svg class=rg width=302 height=302 fill=none stroke-width=${i?10:7} stroke-linecap=round><defs><linearGradient id=ig x1=0 y1=1 x2=1 y2=0><stop stop-color=#feda75 /><stop offset=.5 stop-color=#d62976 /><stop offset=1 stop-color=#8134af /></linearGradient></defs><circle cx=151 cy=151 r=145 pathLength=100 stroke="${h.ring}" transform="rotate(-90 151 151)" /></svg><img class=av src=assets/cp/avatar.png><div class=n1>bunbee.co</div><div class=n2 style="color:${h.s}">@bunbee.co</div><div class=bt style="left:366px;width:290px"><span style="color:#fff">Follow</span><span style="color:${h.oc}">Following</span></div><div class=bt style="left:676px;width:264px;background:rgb(${h.o})"><span style="color:${h.oc}">Message</span></div></div>`;document.body.append(g);return g});
+document.body.insertAdjacentHTML('beforeend','<svg id=cu width=96 height=112 viewBox="0 0 24 28" style="left:0;top:0"><path d="M3 2v20l5-4.600 3.200 7.400 3.600-1.600-3.200-7.200H19Z" fill=#fff stroke=#222 stroke-width=1.600 stroke-linejoin=round /></svg>');
+const cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t,eo=x=>1-(1-cl(x))**4,ss=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);return 1+2.6*(x-1)**3+1.6*(x-1)**2},bee=[],C=[...document.querySelectorAll('.c')],rn=i=>{const s=Math.sin(i*91.7+2)*43758.5;return s-Math.floor(s)},HT=[...Array(28)].map((_,i)=>{const m=new Image;m.src='assets/cp/heart.webp';m.style.cssText=`left:0;top:0;width:${46+54*rn(i)}px`;document.body.insertBefore(m,cu);return m});
+const ready=Promise.all([document.fonts.load('600 41px Fr'),...HT.map(m=>m.decode()),...Array.from({length:60},(_,i)=>{const m=new Image;m.src=`assets/cp/bee${String(i).padStart(2,'0')}.webp`;bee.push(m);return m.decode()})]);
+const BY=TH.map(h=>[490,h.top+.88*400]);
+function draw(T){
+ G.forEach((g,i)=>{const t=T-OP[i],q=s=>g.querySelector(s),h=TH[i],tc=TC[i];
+ [...g.children].forEach((e,j)=>{const u=eo((t-j*.13)/.7);e.style.clipPath=`inset(0 ${50*(1-u)}% round 44px)`;e.style.opacity=u>0?1:0});
+ q('.bar').style.clipPath=`inset(0 ${100*(1-eo((t-.53)/.5))}% 0 0 round 20px)`;q('.bar b').style.transform=`translateY(${(1-eo((t-.78)/.4))*90}px)`;
+ q('.av').style.transform=`scale(${Math.max(0,back((t-.63)/.5))}) rotate(${(1-eo((t-.63)/.6))*-50}deg)`;const r=q('circle');r.style.strokeDasharray=`${100*ss((t-.73)/.7)} 200`;q('.rg').style.opacity=t>.74?1:0;
+ ['.n1','.n2'].forEach((e,j)=>{const u=(t-.93-j*.1)/.45,n=q(e);n.style.opacity=cl(u*2);n.style.transform=`translateX(${(1-eo(u))*-50}px)`});
+ const p=cl(1-Math.abs(T-tc)/.13),f=ss((T-tc-.04)/.22),B=g.querySelectorAll('.bt');B.forEach((e,j)=>{const u=(t-1.18-j*.12)/.4;e.style.opacity=cl(u*3);e.style.transform=`scale(${(.6+.4*back(u))*(j?1:1-.1*p+.05*Math.sin(Math.PI*cl((T-tc-.1)/.35)))})`});
+ B[0].style.background=`rgb(${h.f.map((v,j)=>Math.round(mix(v,h.o[j],f)))})`;B[0].children[0].style.transform=`translateY(${-104*f}px)`;B[0].children[1].style.transform=`translateY(${104*(1-f)}px)`});
+ const a=ss((T-2.35)/.8),b=ss((T-3.75)/.85),o=ss((T-5.4)/.7),p=Math.max(...TC.map(c=>cl(1-Math.abs(T-c)/.13)));
+ const x=mix(mix(930,BY[0][0],a),BY[1][0],b)+70*Math.sin(Math.PI*b)+300*o,y=mix(mix(1500,BY[0][1],a),BY[1][1],b)+260*o;cu.style.opacity=cl((T-2.35)/.2)*(1-cl((T-5.8)/.3));cu.style.transformOrigin='12px 8px';cu.style.transform=`translate(${x}px,${y}px) scale(${1-.16*p})`;
+ HT.forEach((h,i)=>{const w=i%2,k0=i>>1,q=T-TC[w]-.1-rn(i+30)*.35,an=-Math.PI/2+((k0*5%14)/13-.5)*3.6,v=460+460*rn(i+20),k=1-Math.exp(-q*2.3);h.style.opacity=q>0?cl(q*8)*(1-ss((q-.8)/.6)):0;h.style.transform=`translate(${BY[w][0]+Math.cos(an)*v*k}px,${BY[w][1]-40+Math.sin(an)*v*k+70*q*q}px) rotate(${(rn(i+50)-.5)*50+20*Math.sin(q*3+i)}deg) scale(${back(q/.3)})`});
+ C.forEach((c,i)=>c.style.transform=`translate(${22*Math.sin(T*.7+i*1.7)}px,${10*Math.sin(T*1.1+i)}px)`);
+ const X=c1.getContext('2d'),hop=TC.reduce((s,c)=>{const j=T-c-.15;return s+(j>0&&j<1?Math.abs(Math.sin(j*Math.PI*2))*40*(1-j*.5):0)},0);X.clearRect(0,0,620,620);X.drawImage(bee[Math.floor(T*30+1e-6)%60],0,0);c1.style.transform=`translateY(${-hop}px)`;
+ lg.style.transform=`scale(${1+.02*Math.sin(T*2)})`}
+</script>
