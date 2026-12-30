@@ -14,10 +14,10 @@ add(2.66, tick(1500), .5); add(2.71, tick(2100), .3); t = tt(.34); add(2.7, np.s
 add(2.72, pop(300), .3); t = tt(.4); add(2.72, np.sin(2*np.pi*(95*t-60*t*t))*np.exp(-t*11), .4)
 for i, f in enumerate((523.25, 659.25, 783.99, 1046.5)): add(2.98+i*.085, bell(f), .11)
 FOUR = 'four' in sys.argv
-for i in [] if FOUR else [i for i, c in enumerate('08:00 am - 10:00 pm') if c != ' ']: add(3.35+i*.035, tick(r.uniform(1700, 2300)), .1)
+for i in [i for i, c in enumerate('08:00 am - 10:00 pm') if c != ' ']: add(3.35+i*.035, tick(r.uniform(1700, 2300)), .1)
 if FOUR:
-    for t0, f in zip((3.4, 3.85, 4.3, 4.75), (523.25, 587.33, 659.25, 783.99)): add(t0, pop(f*.8), .2); add(t0+.02, bell(f, 1), .08)
-    add(5.3, pen(.3), .14); add(5.55, pen(.28), .13)
+    for t0, f in zip((4.6, 5.05, 5.5, 5.95), (523.25, 587.33, 659.25, 783.99)): add(t0, pop(f*.8), .2); add(t0+.02, bell(f, 1), .08)
+    add(4.05, pen(.35), .14)
 else:
     add(4.05, pen(.3), .14); add(4.3, pen(.28), .13); add(4.7, bell(783.99), .06); add(4.8, bell(1046.5), .06)
 L *= .75
