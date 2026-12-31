@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf8><title>Bunbee.co Click & Pay - website video</title>
+<style>
+@font-face{font-family:Fr;src:url(../services/assets/fredoka-latin-wght-normal.woff2);font-weight:300 700}
+@font-face{font-family:Dm;src:url(../services/assets/dm-serif-display-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#2a1740;font:600 40px/1 Fr;color:#4a2436}
+#out{position:absolute;inset:0}#ui>*{position:absolute;left:0;width:1080px;text-align:center;opacity:0;will-change:transform}
+.h{font:400 124px/1.06 Dm;letter-spacing:-1px}.w{color:#fff;text-shadow:0 6px 40px #2a104c99}.d{color:#4a2036;text-shadow:0 2px 26px #fff}
+.pk{color:#e0357c}.pu{color:#8a4fd0}
+.pill>span{display:inline-block;background:#e8437f;color:#fff;font:600 58px/1 Fr;padding:25px 56px 27px;border-radius:99px;border:5px solid #fff;box-shadow:0 18px 44px #b0306855}
+.sub>span{display:inline-block;background:#fff;color:#8a4fd0;font:600 46px/1 Fr;padding:19px 44px 21px;border-radius:99px;box-shadow:0 12px 32px #7a4ab040}
+.s{font:500 50px/1.3 Fr;color:#5e3348;text-shadow:0 0 22px #fff,0 0 10px #fff}
+#cta span{display:inline-flex;align-items:center;gap:26px;background:linear-gradient(#f2558f,#dd2f73);color:#fff;font:600 74px/1 Fr;padding:38px 74px 40px;border-radius:120px;border:6px solid #fff;box-shadow:0 26px 60px #c02a6a70;position:relative}
+#rip{left:0;top:0;width:200px!important;height:200px;border-radius:50%;border:9px solid #fff}
+</style>
+<canvas id=out width=1080 height=1920></canvas>
+<div id=ui>
+<div id=t1 class="h w" style="top:170px">Out of data?</div>
+<div id=t2 class="h" style="top:308px;color:#ff9cc6;text-shadow:0 6px 40px #2a104c">Bills not paid yet?</div>
+<img id=logo src="../services/assets/logo.png" style="left:130px;width:820px;top:250px">
+<div id=l1 class=pill style="top:1370px"><span style="font-size:84px;padding:30px 78px 34px">Click &amp; Pay</span></div>
+<div id=l2 class=sub style="top:1560px"><span style="color:#5e3348">Mobile top-ups &amp; bill payments</span></div>
+<div id=p1 class=pill style="top:190px"><span>E-Reload</span></div><div id=p2 class=pill style="top:190px"><span>Pin-Reload</span></div><div id=p3 class=pill style="top:190px"><span>Internet</span></div>
+<div id=b0 class=pill style="top:150px"><span>Bill Payment</span></div>
+<div id=b1 class=sub style="top:290px"><span>Electricity &amp; Water</span></div><div id=b2 class=sub style="top:290px"><span>Internet</span></div><div id=b3 class=sub style="top:290px"><span>Postpaid Bills</span></div><div id=b4 class=sub style="top:290px"><span>Assessment</span></div>
+<div id=n1 class=s style="top:1400px;font-size:62px">All you need is your smartphone</div><div id=n2 class=s style="top:1484px;font-size:62px">and a simple WhatsApp message.</div>
+<div id=w0 class=pill style="top:190px"><span>Pay your way</span></div>
+<div id=s1 class=pill style="top:120px"><span>Step 1 · WhatsApp us</span></div><div id=s2 class=pill style="top:120px"><span>Step 2 · Confirm &amp; pay</span></div><div id=s3 class=pill style="top:120px"><span>Step 3 · We process it</span></div><div id=s4 class=pill style="top:120px"><span>Step 4 · Receipt on WhatsApp</span></div>
+<div id=e1 class="h d" style="top:560px;font-size:138px">Simple.</div><div id=e2 class="h d pu" style="top:704px;font-size:138px">Convenient.</div><div id=e3 class="h d pk" style="top:848px;font-size:138px">Hassle-free.</div>
+<img id=elogo src="../services/assets/logo.png" style="left:310px;width:460px;top:200px">
+<div id=cta style="top:1500px"><span><svg width=76 height=76 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.1 stroke-linecap=round stroke-linejoin=round><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M8.5 11.5h7M8.5 8.8h4.6"/></svg>WhatsApp Us</span></div>
+<div id=e5 class=s style="top:1706px">Mobile top-ups &amp; bill payments</div>
+<div id=rip></div>
+</div>
+<script type=importmap>{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type=module src=scene.js></script>

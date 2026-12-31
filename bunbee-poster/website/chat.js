@@ -1,0 +1,2 @@
+// node chat.js : renders each chat bubble in chat.html to chat/*.png
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:820,height:2600},deviceScaleFactor:1.5});await p.goto('file://'+__dirname+'/chat.html');await p.evaluate(()=>document.fonts.ready);for(let i=1;i<10;i++)await(await p.$('#a'+i)).screenshot({path:`${__dirname}/chat/a${i}.png`,omitBackground:true});await p.screenshot({path:process.argv[2]||'/dev/null',type:'png'});await b.close()})()
